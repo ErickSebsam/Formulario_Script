@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <div class="general">
+        <div class="info">
+            <input type="text" id="nombre" placeholder="Nombre">
+            <input type="text" id="apellido" placeholder="Apellido">
+            <input type="text" id="telefono" placeholder="Teléfono">
+            <button id="btn">Guardar</button>
+            <title>CRUD</title>
+        </div>
+        <div class="tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <td>Id</td>
+                        <td>Nombre</td>
+                        <td>Apellidos</td>
+                        <td>Teléfono</td>
+                        <td>Opciones</td>
+                    </tr>
+                </thead>
+                <tbody id="datos">
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        let inpNombre = document.getElementById("nombre");
+        let inpApellido = document.getElementById("apellido");
+        let inpTelefono = document.getElementById("telefono");
+        let registro = [];
+        let editIndex = null;
+        document.getElementById("btn").addEventListener("click", () => {
+
+    if (inpNombre.value == "" || inpApellido.value == "" || inpTelefono.value == "") {
+        alert("Todos los campos son obligatorios");
+        return;
+    }
+
+    if (editIndex === null) {
+
+        let data = {
+            id: Date.now(),
+            nombre: inpNombre.value,
+            apellido: inpApellido.value,
+            telefono: inpTelefono.value
+        };
+        registro.push(data);
+
+    } else {
+        registro[editIndex].nombre = inpNombre.value;
+        registro[editIndex].apellido = inpApellido.value;
+        registro[editIndex].telefono = inpTelefono.value;
+
+
+        editIndex = null;
+    }
+
+    pintar();
+    limpiar();
+});
+        function limpiar() {
+            inpNombre.value = ""
+            inpApellido.value = ""
+            inpTelefono.value = ""
+        }
+        function pintar() {
+            document.getElementById("datos").textContent = ""
+            registro.forEach((item, indice) => {
+                let tr = document.createElement("tr")
+                let tdId = document.createElement("td")
+                let tdNombre = document.createElement("td")
+                let tdApellido = document.createElement("td")
+                let tdTelefono = document.createElement("td")
+                let tdOpciones = document.createElement("td")
+                tdId.textContent = item.id
+                tdNombre.textContent = item.nombre
+                tdApellido.textContent = item.apellido
+                tdTelefono.textContent = item.telefono
+                let btnEditar = document.createElement("button")
+
+
+
+
+                btnEditar.addEventListener("click", () => {
+                    inpNombre.value = item.nombre;
+                    inpApellido.value = item.apellido;
+                    inpTelefono.value = item.telefono;
+
+                    editIndex = indice;
+                });
+                btnEditar.textContent = "🗿"
+                let btnEliminar = document.createElement("button")
+                btnEliminar.addEventListener("click", () => {
+                    registro.splice(indice, 1)
+                    pintar()
+                })
+                btnEliminar.textContent = "❎"
+                tdOpciones.appendChild(btnEditar)
+                tdOpciones.appendChild(btnEliminar)
+                tr.appendChild(tdId)
+                tr.appendChild(tdNombre)
+                tr.appendChild(tdApellido)
+                tr.appendChild(tdTelefono)
+                tr.appendChild(tdOpciones)
+                document.getElementById("datos").appendChild(tr)
+
+            })
+        }
+
+    </script>
+</body>
+
+</html>

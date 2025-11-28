@@ -1,0 +1,144 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  background-color: #050505;
+  padding: 40px 0;
+  color: #e5e5e5;
+}
+
+.general {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  width: 60%;
+  background: #0d0d0d;
+  padding: 35px 45px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.25), 0 0 15px rgba(255, 0, 255, 0.2);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 400px;
+}
+
+input {
+  padding: 12px;
+  border: 1px solid #00eaff;
+  border-radius: 8px;
+  width: 100%;
+  background: #111;
+  color: #00faff;
+  font-size: 15px;
+  transition: 0.3s ease;
+  text-shadow: 0 0 4px #00faff;
+}
+
+input::placeholder {
+  color: #8de7ff;
+  opacity: 0.6;
+}
+
+input:focus {
+  border-color: #ff00ff;
+  box-shadow: 0 0 10px #ff00ff;
+  outline: none;
+}
+
+#btn {
+  background: linear-gradient(90deg, #00eaff, #ff00ff);
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 17px;
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 0 6px white;
+  box-shadow: 0 0 12px #00eaff, 0 0 20px #ff00ff;
+  transition: 0.3s ease;
+}
+
+#btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00eaff, 0 0 30px #ff00ff;
+}
+
+
+.tabla {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #0e0e0e;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #d6d6d6;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.25);
+}
+
+thead tr {
+  background: linear-gradient(90deg, #00eaff, #ff00ff);
+  color: white;
+  text-shadow: 0 0 6px white;
+}
+
+th, td {
+  padding: 14px;
+  border-bottom: 1px solid #2b2b2b;
+  text-align: center;
+  font-size: 15px;
+}
+
+tbody tr:nth-child(even) {
+  background: #151515;
+}
+
+
+td button {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 6px;
+  margin: 0 3px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s ease;
+  font-weight: bold;
+}
+
+td button:first-child {
+  background: #00eaff;
+  color: #000;
+  box-shadow: 0 0 8px #00eaff;
+}
+
+td button:first-child:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #00eaff;
+}
+
+td button:last-child {
+  background: #ff00ff;
+  color: white;
+  box-shadow: 0 0 8px #ff00ff;
+}
+
+td button:last-child:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 18px #ff00ff;
+}
